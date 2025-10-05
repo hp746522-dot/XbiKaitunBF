@@ -1,0 +1,17 @@
+local function ReplaceText(obj)
+            if obj:IsA("TextLabel") and obj.Text and string.find(obj.Text, "Teddy Hub") then
+                obj.Text = string.gsub(obj.Text, "Teddy Hub%- Kaitun", "Xbi Hub - Kaitun")
+                obj.Text = string.gsub(obj.Text, "Teddy Hub", "Xbi Hub - Kaitun")
+            end
+        end
+
+        for _, v in pairs(Noguchi:GetDescendants()) do
+            ReplaceText(v)
+        end
+
+        Noguchi.DescendantAdded:Connect(function(v)
+            task.wait(0.1)
+            ReplaceText(v)
+        end)
+    end
+end)
